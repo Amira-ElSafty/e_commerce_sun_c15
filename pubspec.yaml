@@ -47,15 +47,23 @@ dependencies:
   readmore: ^3.0.0
   carousel_slider: ^5.0.0
   smooth_page_indicator: ^1.2.0+3
+  retrofit: ^4.5.0
+  logger: ^2.6.0
+  json_annotation: ^4.9.0
+  pretty_dio_logger: ^1.4.0
+  flutter_bloc: ^9.1.1
+  injectable: ^2.5.1
+  get_it: ^8.2.0
+  dio: ^5.9.0
 
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  # add the generator to your dev_dependencies
   injectable_generator: ^2.6.2
-  # add build runner if not already added
   build_runner: ^2.4.13
+  retrofit_generator: ^9.1.5
+  json_serializable: ^6.9.0
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
