@@ -1,5 +1,5 @@
 import 'package:e_commerce_app/core/exceptions/app_exception.dart';
-import 'package:e_commerce_app/domain/entities/response/auth_response_dto.dart';
+import 'package:e_commerce_app/domain/entities/response/auth_response.dart';
 
 sealed class AuthStates{}
 class AuthInitialState extends AuthStates{}
@@ -9,6 +9,6 @@ class AuthErrorState extends AuthStates{
   AuthErrorState({required this.message});
 }
 class AuthSuccessState extends AuthStates{
-  AuthResponseDto authResponse ;
+  AuthResponse authResponse ;
   AuthSuccessState({required this.authResponse});
 }

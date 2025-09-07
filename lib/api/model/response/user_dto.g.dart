@@ -1,18 +1,19 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'login_request.dart';
+part of 'user_dto.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-LoginRequest _$LoginRequestFromJson(Map<String, dynamic> json) => LoginRequest(
+UserDto _$UserDtoFromJson(Map<String, dynamic> json) => UserDto(
+      name: json['name'] as String?,
       email: json['email'] as String?,
-      password: json['password'] as String?,
+      role: json['role'] as String?,
     );
 
-Map<String, dynamic> _$LoginRequestToJson(LoginRequest instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$UserDtoToJson(UserDto instance) => <String, dynamic>{
+      'name': instance.name,
       'email': instance.email,
-      'password': instance.password,
+      'role': instance.role,
     };
