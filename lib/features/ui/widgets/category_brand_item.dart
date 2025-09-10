@@ -1,10 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:e_commerce_app/core/utils/app_colors.dart';
+import 'package:e_commerce_app/domain/entities/response/category.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CategoryBrandItem extends StatelessWidget {
-  const CategoryBrandItem({super.key});
+  final Category item ;
+  const CategoryBrandItem({super.key,required this.item});
 
   @override
   Widget build(BuildContext context) {
@@ -16,8 +18,7 @@ class CategoryBrandItem extends StatelessWidget {
               width: double.infinity,
               height: 10.h,
               fit: BoxFit.cover,
-              imageUrl:
-                  "https://cdn.mos.cms.futurecdn.net/KDtxxKuvtvDrxrx2ntEbWV-650-80.jpg.webp",
+              imageUrl: item.image??"",
               imageBuilder: (context, imageProvider) {
                 return CircleAvatar(
                   backgroundImage: imageProvider,
@@ -40,7 +41,7 @@ class CategoryBrandItem extends StatelessWidget {
         Expanded(
             flex: 4,
             child: Text(
-              "Technology",
+              item.name??'',
               textWidthBasis: TextWidthBasis.longestLine,
               softWrap: true,
               textAlign: TextAlign.center,
