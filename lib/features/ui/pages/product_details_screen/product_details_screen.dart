@@ -4,6 +4,7 @@ import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:e_commerce_app/core/utils/app_assets.dart';
 import 'package:e_commerce_app/core/utils/app_colors.dart';
 import 'package:e_commerce_app/core/utils/app_styles.dart';
+import 'package:e_commerce_app/domain/entities/response/product.dart';
 import 'package:e_commerce_app/features/ui/widgets/product_tab_item.dart';
 import 'package:e_commerce_app/features/ui/widgets/product_slider.dart';
 import 'package:flutter/material.dart';
@@ -40,10 +41,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    var product = ModalRoute.of(context)!.settings.arguments as Product ;
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Nike Air Jordon",
+          "Product Details",
           style: AppStyles.semi20Primary,
         ),
         centerTitle: true,
@@ -71,7 +73,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             children: [
               ProductSlider(
                 initialIndex: 0,
-                items: productImages,
+                items: product.images! ,
               ),
               SizedBox(
                 height: 16.h,
@@ -81,12 +83,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      "Nike Air Jordon",
+                      product.title??'',
                       style: AppStyles.medium18Header,
                     ),
                   ),
                   Text(
-                    "EGP 500",
+                    "EGP ${product.price}",
                     style: AppStyles.medium18Header,
                   ),
                 ],
@@ -107,7 +109,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     padding:
                         EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                     child: Text(
-                      '3222 Sold',
+                      '${product.sold} Sold',
                       overflow: TextOverflow.ellipsis,
                       style: AppStyles.medium14PrimaryDark,
                     ),
@@ -124,7 +126,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   ),
                   Expanded(
                     child: Text(
-                      "4.8 (7200)",
+                      "${product.ratingsAverage} (${product.ratingsQuantity})",
                       overflow: TextOverflow.ellipsis,
                       style: AppStyles.regular14Text,
                     ),
@@ -192,11 +194,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 height: 8.h,
               ),
               ReadMoreText(
-                "Nike is a multinational corporation that designs, develops, and sells athletic footwear ,apparel . Nike is a multinational corporation that designs, develops, and sells athletic footwear ,apparel",
+                product.description??'',
                 style: AppStyles.medium14LightPrimary,
                 trimExpandedText: ' Read Less',
                 trimCollapsedText: ' Read More',
-                trimLines: 3,
+                trimLines: 2,
                 trimMode: TrimMode.Line,
                 colorClickableText: AppColors.primaryColor,
               ),

@@ -4,6 +4,7 @@ import 'package:e_commerce_app/core/utils/app_assets.dart';
 import 'package:e_commerce_app/core/utils/app_routes.dart';
 import 'package:e_commerce_app/core/utils/app_styles.dart';
 import 'package:e_commerce_app/features/ui/pages/cart_screen/cart_screen.dart';
+import 'package:e_commerce_app/features/ui/pages/cart_screen/cubit/cart_view_model.dart';
 import 'package:e_commerce_app/features/ui/pages/home_screen/cubit/home_screen_states.dart';
 import 'package:e_commerce_app/features/ui/pages/home_screen/cubit/home_screen_view_model.dart';
 import 'package:e_commerce_app/features/ui/pages/home_screen/tabs/favorite_tab/favorite_tab.dart';
@@ -25,6 +26,13 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   HomeScreenViewModel viewModel = getIt<HomeScreenViewModel>();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    CartViewModel.get(context).getItemsCart();
+  }
 
   @override
   Widget build(BuildContext context) {

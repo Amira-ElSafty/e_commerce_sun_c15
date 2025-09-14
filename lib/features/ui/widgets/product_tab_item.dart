@@ -2,8 +2,12 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:e_commerce_app/core/utils/app_colors.dart';
 import 'package:e_commerce_app/core/utils/app_styles.dart';
+import 'package:e_commerce_app/core/utils/flutter_toast.dart';
 import 'package:e_commerce_app/domain/entities/response/product.dart';
+import 'package:e_commerce_app/features/ui/pages/cart_screen/cubit/cart_states.dart';
+import 'package:e_commerce_app/features/ui/pages/cart_screen/cubit/cart_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductTabItem extends StatelessWidget {
@@ -124,6 +128,7 @@ class ProductTabItem extends StatelessWidget {
                     InkWell(
                       onTap: () {
                         //   todo add to cart
+                        CartViewModel.get(context).addToCart(product.id??'');
                       },
                       splashColor: Colors.transparent,
                       child: Icon(

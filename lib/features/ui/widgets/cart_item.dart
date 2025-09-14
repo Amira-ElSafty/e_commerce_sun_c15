@@ -2,12 +2,15 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:e_commerce_app/core/utils/app_colors.dart';
 import 'package:e_commerce_app/core/utils/app_routes.dart';
+import 'package:e_commerce_app/domain/entities/response/get_cart.dart';
+import 'package:e_commerce_app/domain/entities/response/get_products.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CartItem extends StatefulWidget {
-  const CartItem({super.key});
+  GetProducts getCart ;
+   CartItem({super.key,required this.getCart});
 
   @override
   State<CartItem> createState() => _CartItemState();
@@ -33,18 +36,18 @@ class _CartItemState extends State<CartItem> {
           ),
           child: Row(
             children: [
-              _buildImageContainer(),
+              _buildImageContainer(imageCover:widget.getCart.product?.imageCover??'' ),
               Expanded(
                 child: Padding(
                   padding:
                       EdgeInsets.symmetric(horizontal: 8.w, vertical: 12.h),
                   child: Column(
                     children: [
-                      _buildItemHeader(),
+                      _buildItemHeader(title: widget.getCart.product?.title??''),
                       SizedBox(height: 5.h),
                       _buildItemDetails(),
                       SizedBox(height: 5.h),
-                      _buildItemPrice(),
+                      _buildItemPrice(price: widget.getCart.price?.toDouble()??0.0),
                     ],
                   ),
                 ),
@@ -56,7 +59,7 @@ class _CartItemState extends State<CartItem> {
     );
   }
 
-  Widget _buildImageContainer() {
+  Widget _buildImageContainer({required String imageCover}) {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16.r),
@@ -68,8 +71,7 @@ class _CartItemState extends State<CartItem> {
           width: 130.w,
           height: 145.h,
           fit: BoxFit.cover,
-          imageUrl:
-              "https://www.nike.sa/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dw42ccc9ea/nk/a9b/7/6/4/b/1/a9b764b1_834c_413e_aec2_f460112b2de6.jpg?sw=2000&sh=2000&sm=fit",
+          imageUrl:imageCover,
           placeholder: (context, url) => const Center(
             child: CircularProgressIndicator(
               color: AppColors.yellowColor,
@@ -84,18 +86,20 @@ class _CartItemState extends State<CartItem> {
     );
   }
 
-  Widget _buildItemHeader() {
+  Widget _buildItemHeader({required String title}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        AutoSizeText(
-          "NIKE AIR JORDAN",
-          maxLines: 1,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: AppColors.primaryColor,
-                fontWeight: FontWeight.bold,
-                fontSize: 18.sp,
-              ),
+        Expanded(
+          child: AutoSizeText(
+            title,
+            maxLines: 1,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: AppColors.primaryColor,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18.sp,
+                ),
+          ),
         ),
         InkWell(
           onTap: () {
@@ -132,12 +136,12 @@ class _CartItemState extends State<CartItem> {
     );
   }
 
-  Widget _buildItemPrice() {
+  Widget _buildItemPrice({required double price}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         AutoSizeText(
-          "Egp 3,500",
+          "Egp $price",
           maxLines: 1,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: AppColors.primaryColor,

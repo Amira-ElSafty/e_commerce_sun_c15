@@ -1,5 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:e_commerce_app/config/di/di.dart';
+import 'package:e_commerce_app/core/cache/shared_prefs_utils.dart';
 import 'package:e_commerce_app/core/utils/app_assets.dart';
 import 'package:e_commerce_app/core/utils/app_colors.dart';
 import 'package:e_commerce_app/core/utils/app_routes.dart';
@@ -21,9 +22,9 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   TextEditingController emailController =
-      TextEditingController(text: "adasdfvv@fds.com");
+      TextEditingController(text: "amira15sun@gmail.com");
   TextEditingController passwordController =
-      TextEditingController(text: "18061717@A");
+      TextEditingController(text: "123456@A");
 
   LoginViewModel viewModel = getIt<LoginViewModel>();
 
@@ -42,7 +43,12 @@ class _LoginScreenState extends State<LoginScreen> {
         }else if(state is AuthSuccessState){
           DialogUtils.hideLoading(context);
           DialogUtils.showMessage(context: context, message: 'Login Successfully',
-              title: 'Success',posActionName: 'Ok');
+              title: 'Success',posActionName: 'Ok',posAction: (){
+            //todo: save token
+                SharedPrefsUtils.saveData(key: 'token', value: state.authResponse.token??'');
+                //todo : navigate to home screen
+                Navigator.of(context).pushReplacementNamed(AppRoutes.homeRoute);
+              });
         }
       },
       child: Scaffold(

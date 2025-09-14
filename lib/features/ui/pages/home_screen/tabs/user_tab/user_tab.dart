@@ -1,5 +1,7 @@
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:e_commerce_app/core/cache/shared_prefs_utils.dart';
 import 'package:e_commerce_app/core/utils/app_colors.dart';
+import 'package:e_commerce_app/core/utils/app_routes.dart';
 import 'package:e_commerce_app/core/utils/app_styles.dart';
 import 'package:e_commerce_app/features/ui/widgets/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
@@ -32,9 +34,22 @@ class _UserTabState extends State<UserTab> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AutoSizeText(
-              "Welcome, Mohamed",
-              style: AppStyles.medium18Header,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                AutoSizeText(
+                  "Welcome, Mohamed",
+                  style: AppStyles.medium18Header,
+                ),
+                IconButton(onPressed: (){
+                  //todo: remove token
+                  SharedPrefsUtils.removeData(key: 'token');
+                  //todo: navigate to login
+                  Navigator.of(context).pushNamedAndRemoveUntil(AppRoutes.loginRoute,
+                      (route) => false,);
+                },
+                    icon: Icon(Icons.logout))
+              ],
             ),
             AutoSizeText(
               "mohamed.N@gmail.com",
