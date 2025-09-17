@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:e_commerce_app/api/api_endpoints.dart';
 import 'package:e_commerce_app/api/model/request/add_product_request_dto.dart';
+import 'package:e_commerce_app/api/model/request/count_request_dto.dart';
 import 'package:e_commerce_app/api/model/request/login_request_dto.dart';
 import 'package:e_commerce_app/api/model/request/register_request_dto.dart';
 import 'package:e_commerce_app/api/model/response/auth_response_dto.dart';
@@ -42,5 +43,18 @@ abstract class WebServices {
   @GET(ApiEndPoints.addToCartApi)
   Future<GetCartResponseDto> getItemsInCart(
       @Header('token') String token
+      );
+  
+  @DELETE(ApiEndPoints.deleteCartApi)
+  Future<GetCartResponseDto> deleteItemsInCart(
+      @Path('productId') String productId,
+      @Header('token') String token
+      );
+
+  @PUT(ApiEndPoints.deleteCartApi)
+  Future<GetCartResponseDto> updateCountsInCart(
+      @Path('productId') String productId,
+      @Header('token') String token,
+      @Body() CountRequestDto countRequest
       );
 }

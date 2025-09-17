@@ -18,5 +18,24 @@ class GetCartErrorState extends CartStates{
 }
 class GetCartSuccessState extends CartStates{
   GetCart getCart ;
-  GetCartSuccessState({required this.getCart});
+  String? message ;
+  GetCartSuccessState({required this.getCart,this.message});
+}
+class DeleteCartLoadingState extends CartStates{}
+class DeleteCartErrorState extends CartStates{
+  String message ;
+  DeleteCartErrorState({required this.message});
+}
+class DeleteCartSuccessState extends CartStates{
+  GetCart getCart ;
+  DeleteCartSuccessState({required this.getCart});
+}
+class UpdateCartLoadingState extends CartStates{}
+class UpdateCartErrorState extends CartStates{
+  String message ;
+  UpdateCartErrorState({required this.message});
+}
+class UpdateCartSuccessState extends CartStates{
+  GetCart getCart ;
+  UpdateCartSuccessState({required this.getCart});
 }

@@ -43,12 +43,14 @@ import '../../domain/repositories/cart/cart_repository.dart' as _i388;
 import '../../domain/repositories/category/category_repository.dart' as _i612;
 import '../../domain/repositories/products/product_repository.dart' as _i83;
 import '../../domain/use_cases/add_to_cart_use_case.dart' as _i1024;
+import '../../domain/use_cases/delete_items_in_cart_use_case.dart' as _i87;
 import '../../domain/use_cases/get_all_brands_use_case.dart' as _i773;
 import '../../domain/use_cases/get_all_categories_use_case.dart' as _i201;
 import '../../domain/use_cases/get_all_products_use_case.dart' as _i939;
 import '../../domain/use_cases/get_items_cart_use_case.dart' as _i252;
 import '../../domain/use_cases/login_use_case.dart' as _i471;
 import '../../domain/use_cases/register_use_case.dart' as _i479;
+import '../../domain/use_cases/update_count_in_cart_use_case.dart' as _i261;
 import '../../features/ui/auth/login/cubit/login_view_model.dart' as _i245;
 import '../../features/ui/auth/register/cubit/register_view_model.dart'
     as _i873;
@@ -121,18 +123,26 @@ extension GetItInjectableX on _i174.GetIt {
         _i1024.AddToCartUseCase(cartRepository: gh<_i388.CartRepository>()));
     gh.factory<_i252.GetItemsCartUseCase>(() =>
         _i252.GetItemsCartUseCase(cartRepository: gh<_i388.CartRepository>()));
+    gh.factory<_i87.DeleteItemsInCartUseCase>(() =>
+        _i87.DeleteItemsInCartUseCase(
+            cartRepository: gh<_i388.CartRepository>()));
+    gh.factory<_i261.UpdateCountInCartUseCase>(() =>
+        _i261.UpdateCountInCartUseCase(
+            cartRepository: gh<_i388.CartRepository>()));
     gh.factory<_i245.LoginViewModel>(
         () => _i245.LoginViewModel(loginUseCase: gh<_i471.LoginUseCase>()));
-    gh.factory<_i98.CartViewModel>(() => _i98.CartViewModel(
-          addToCartUseCase: gh<_i1024.AddToCartUseCase>(),
-          getItemsCartUseCase: gh<_i252.GetItemsCartUseCase>(),
-        ));
     gh.factory<_i524.HomeTabViewModel>(() => _i524.HomeTabViewModel(
           getAllCategoriesUseCase: gh<_i201.GetAllCategoriesUseCase>(),
           getAllBrandsUseCase: gh<_i773.GetAllBrandsUseCase>(),
         ));
     gh.factory<_i848.ProductTabViewModel>(() => _i848.ProductTabViewModel(
         getAllProductsUseCase: gh<_i939.GetAllProductsUseCase>()));
+    gh.factory<_i98.CartViewModel>(() => _i98.CartViewModel(
+          addToCartUseCase: gh<_i1024.AddToCartUseCase>(),
+          getItemsCartUseCase: gh<_i252.GetItemsCartUseCase>(),
+          deleteItemsInCartUseCase: gh<_i87.DeleteItemsInCartUseCase>(),
+          updateCountInCartUseCase: gh<_i261.UpdateCountInCartUseCase>(),
+        ));
     return this;
   }
 }

@@ -4,6 +4,7 @@ import 'package:e_commerce_app/core/utils/app_colors.dart';
 import 'package:e_commerce_app/core/utils/app_routes.dart';
 import 'package:e_commerce_app/domain/entities/response/get_cart.dart';
 import 'package:e_commerce_app/domain/entities/response/get_products.dart';
+import 'package:e_commerce_app/features/ui/pages/cart_screen/cubit/cart_view_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -43,11 +44,33 @@ class _CartItemState extends State<CartItem> {
                       EdgeInsets.symmetric(horizontal: 8.w, vertical: 12.h),
                   child: Column(
                     children: [
-                      _buildItemHeader(title: widget.getCart.product?.title??''),
+                      _buildItemHeader(title: widget.getCart.product?.title??'',
+                      productId: widget.getCart.product?.id??''),
                       SizedBox(height: 5.h),
                       _buildItemDetails(),
                       SizedBox(height: 5.h),
-                      _buildItemPrice(price: widget.getCart.price?.toDouble()??0.0),
+                      _buildItemPrice(price: widget.getCart.price?.toDouble()??0.0,
+                      count: widget.getCart.count!,
+                      onPressedIncrement: (){
+                        int count = widget.getCart.count! ;
+                        count++ ;
+                        setState(() {
+
+                        });
+                        CartViewModel.get(context).updateCart(widget.getCart.product?.id??'',
+                         count);
+                      },
+                      onPressedDecrement: (){
+                        int count = widget.getCart.count! ;
+                        if(count > 1) {
+                          count--;
+                        }
+                        setState(() {
+
+                        });
+                        CartViewModel.get(context).updateCart(widget.getCart.product?.id??'',
+                            count);
+                      }),
                     ],
                   ),
                 ),
@@ -86,7 +109,7 @@ class _CartItemState extends State<CartItem> {
     );
   }
 
-  Widget _buildItemHeader({required String title}) {
+  Widget _buildItemHeader({required String title,required String productId}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -104,6 +127,7 @@ class _CartItemState extends State<CartItem> {
         InkWell(
           onTap: () {
             // TODO: delete item from cart
+            CartViewModel.get(context).deleteCart(productId);
           },
           child: Icon(
             CupertinoIcons.delete,
@@ -136,7 +160,9 @@ class _CartItemState extends State<CartItem> {
     );
   }
 
-  Widget _buildItemPrice({required double price}) {
+  Widget _buildItemPrice({required double price,
+    required int count,required VoidCallback onPressedIncrement,
+    required VoidCallback onPressedDecrement}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -149,12 +175,17 @@ class _CartItemState extends State<CartItem> {
                 fontSize: 18.sp,
               ),
         ),
-        _buildQuantityControl(),
+        _buildQuantityControl(
+          count: count,
+          onPressedDecrement:onPressedDecrement ,
+          onPressedIncrement: onPressedIncrement
+        ),
       ],
     );
   }
 
-  Widget _buildQuantityControl() {
+  Widget _buildQuantityControl({required int count,required VoidCallback onPressedIncrement,
+  required VoidCallback onPressedDecrement}) {
     return Container(
       height: 50.h,
       decoration: BoxDecoration(
@@ -165,13 +196,7 @@ class _CartItemState extends State<CartItem> {
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           IconButton(
-            onPressed: () {
-              if (itemCount > 1) {
-                setState(() {
-                  itemCount--;
-                });
-              }
-            },
+            onPressed: onPressedDecrement,
             icon: Icon(
               Icons.remove_circle_outline_rounded,
               color: AppColors.whiteColor,
@@ -179,7 +204,7 @@ class _CartItemState extends State<CartItem> {
             ),
           ),
           AutoSizeText(
-            "$itemCount",
+            "$count",
             maxLines: 1,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: AppColors.whiteColor,
@@ -188,11 +213,7 @@ class _CartItemState extends State<CartItem> {
                 ),
           ),
           IconButton(
-            onPressed: () {
-              setState(() {
-                itemCount++;
-              });
-            },
+            onPressed: onPressedIncrement,
             icon: Icon(
               Icons.add_circle_outline_rounded,
               color: AppColors.whiteColor,

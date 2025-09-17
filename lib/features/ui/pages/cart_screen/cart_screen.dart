@@ -1,5 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:e_commerce_app/core/utils/app_colors.dart';
+import 'package:e_commerce_app/core/utils/flutter_toast.dart';
 import 'package:e_commerce_app/features/ui/pages/cart_screen/cubit/cart_states.dart';
 import 'package:e_commerce_app/features/ui/pages/cart_screen/cubit/cart_view_model.dart';
 import 'package:e_commerce_app/features/ui/widgets/cart_item.dart';
@@ -30,27 +31,37 @@ class _CartScreenState extends State<CartScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: _customAppBar(context),
-        body: BlocBuilder<CartViewModel,CartStates>(
-          builder: (context, state) {
-            if(state is GetCartErrorState){
-              return MainErrorWidget(errorMessage: state.message);
-            }else if(state is GetCartSuccessState){
-              return Column(
-                children: [
-                  Expanded(
-                      child: ListView.builder(
-                        itemCount: state.getCart.products?.length??0,
-                        itemBuilder: (context, index) {
-                          return  CartItem(getCart: state.getCart.products![index],);
-                        },
-                      )),
-                  _buildCheckOut(context, state.getCart.totalCartPrice?.toDouble()??0.0),
-                ],
+        body: BlocListener<CartViewModel,CartStates>(
+          listener: (context, state) {
+            if(state is GetCartSuccessState){
+              ToastMessage.toastMsg(state.message??'Success',
+                  AppColors.greenColor,
+                  AppColors.whiteColor
               );
-            }else{
-              return const MainLoadingWidget();
             }
           },
+          child: BlocBuilder<CartViewModel,CartStates>(
+            builder: (context, state) {
+              if(state is GetCartErrorState){
+                return MainErrorWidget(errorMessage: state.message);
+              }else if(state is GetCartSuccessState){
+                return Column(
+                  children: [
+                    Expanded(
+                        child: ListView.builder(
+                          itemCount: state.getCart.products?.length??0,
+                          itemBuilder: (context, index) {
+                            return  CartItem(getCart: state.getCart.products![index],);
+                          },
+                        )),
+                    _buildCheckOut(context, state.getCart.totalCartPrice?.toDouble()??0.0),
+                  ],
+                );
+              }else{
+                return const MainLoadingWidget();
+              }
+            },
+          ),
         ));
   }
 
